@@ -1721,7 +1721,7 @@ setState(p){Object.assign(this.state,p);window.__render&&window.__render();}}
 
 class Component extends DCLogic {
 renderVals() {
-const page = (this.state && this.state.page) || 'program';
+const page = (this.state && this.state.page) || 'home';
 const year = (this.state && this.state.year) || '';
 const svc = (this.state && this.state.service) || '';
 const sel = (k) => (svc === k);
