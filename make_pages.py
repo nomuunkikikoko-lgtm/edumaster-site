@@ -32,6 +32,8 @@ PAGES = [
  ('pte-preparation', {'page': 'pte'}, 'PTE Practice', mn_of('PTE Practice'), 'Study and practise with PTE Academic, and reach your goal.', mn_of('Study and practise with PTE Academic, and reach your goal.')),
  ('about', {'page': 'about'}, 'About Us', mn_of('About Us'), ABOUT_EN, ABOUT_MN),
  ('contact', {'page': 'contact'}, 'Book a consultation', mn_of('Book a consultation'), CONTACT_EN, CONTACT_MN),
+ # the old site had an English address, /en/; it opens the home page in English
+ ('en', {'page': 'home', 'lang': 'en'}, 'EduMaster Consulting Group | Study abroad, visas and educational partnerships', None, 'Study abroad in Australia and Ireland, student and visitor visas, health insurance and educational partnerships. Free consultation.', None),
 ]
 
 def esc(x): return html.escape(x, quote=True)
@@ -43,7 +45,12 @@ def sub1(pat, repl, text):
 SITEMAP = ['<url><loc>https://edumaster.mn/</loc></url>']
 for slug, st, te, tm, de, dm in PAGES:
     url = f'https://edumaster.mn/{slug}/'
-    title_mn, title_en = f'{tm} | {SITE}', f'{te} | {SITE}'
+    english_only = tm is None
+    if english_only:
+        title_mn = title_en = te
+        dm = de
+    else:
+        title_mn, title_en = f'{tm} | {SITE}', f'{te} | {SITE}'
     t = src
     t = sub1(r'<title>.*?</title>', f'<title>{esc(title_mn)}</title>', t)
     t = sub1(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{esc(dm)}">', t)
@@ -51,7 +58,12 @@ for slug, st, te, tm, de, dm in PAGES:
     t = sub1(r'<meta property="og:title" content="[^"]*">', f'<meta property="og:title" content="{esc(title_mn)}">', t)
     t = sub1(r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{esc(dm)}">', t)
     t = sub1(r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="{url}">', t)
+    if english_only:
+        t = t.replace('<html lang="mn">', '<html lang="en">', 1)
     svc = {'st': st, 'tm': title_mn, 'te': title_en, 'dm': dm, 'de': de, 'on': True}
+    if english_only:  # after the visitor switches to Mongolian, use the Mongolian home title and description
+        svc['tm'] = re.search(r"HOME_T=\{mn:'([^']*)'", src).group(1)
+        svc['dm'] = re.search(r"HOME_D=\{mn:'([^']*)'", src).group(1)
     inject = '<base href="/"><script>window.__SVC=' + json.dumps(svc, ensure_ascii=False).replace('</', '<\\/') + ';</script>'
     t = sub1(r'<meta charset=utf8>', '<meta charset=utf8>' + inject, t)
     out = os.path.join(ROOT, slug)
