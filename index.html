@@ -1,4 +1,12 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="preload" as="image" href="img/emb/85b6155266.webp" fetchpriority="high"><link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="mn"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>EduMaster Consulting Group | Гадаадад суралцах, виз, боловсролын түншлэл</title>
+<meta name="description" content="Австрали, Ирландад суралцах, оюутны болон зочлох виз, эрүүл мэндийн даатгал, боловсролын түншлэл. Үнэгүй зөвлөгөө.">
+<link rel="canonical" href="https://edumaster.mn/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EduMaster Consulting Group">
+<meta property="og:title" content="EduMaster Consulting Group | Гадаадад суралцах, виз, боловсролын түншлэл">
+<meta property="og:description" content="Австрали, Ирландад суралцах, оюутны болон зочлох виз, эрүүл мэндийн даатгал, боловсролын түншлэл. Үнэгүй зөвлөгөө.">
+<meta property="og:url" content="https://edumaster.mn/">
+<link rel="preload" as="image" href="img/emb/85b6155266.webp" fetchpriority="high"><link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>study and travel page</title>
 <style id="ldcss">
 .ld{position:fixed;inset:0;z-index:99999;background:#fff;display:flex;align-items:center;justify-content:center;transition:opacity .45s ease,visibility .45s}
@@ -2573,13 +2581,18 @@ window.__render=function(){
  var pg=comp.state.page||'home';
  if(pg!==lastPage){
    if(lastPage!==null){window.scrollTo(0,0);try{history.pushState({p:pg},'','#'+pg);}catch(e){}}
-   lastPage=pg;document.title=(TITLES[pg]||'EduMaster')+' | EduMaster Consulting Group';
+   lastPage=pg;document.title=pgTitle(pg);
  } else {window.scrollTo(0,y);}
 };
+var TITLES_MN={families:'Суралцах ба виз',schools:'Боловсролын түншлэл',pte:'PTE бэлтгэл',business:'Мэргэжлийн хөгжил ба судалгаа',updates:'Мэдээ, шинэчлэл',about:'Бидний тухай',contact:'Зөвлөгөө авах',visahelp:'Визийн зөвлөгөө',privacy:'Нууцлал'};
+var HOME_T={mn:'EduMaster Consulting Group | Гадаадад суралцах, виз, боловсролын түншлэл',en:'EduMaster Consulting Group | Study abroad, visas and educational partnerships'},HOME_D={mn:'Австрали, Ирландад суралцах, оюутны болон зочлох виз, эрүүл мэндийн даатгал, боловсролын түншлэл. Үнэгүй зөвлөгөө.',en:'Study abroad in Australia and Ireland, student and visitor visas, health insurance and educational partnerships. Free consultation.'};
+function pgTitle(pg){var mn=document.documentElement.classList.contains('em-mn');if(pg==='home')return mn?HOME_T.mn:HOME_T.en;return ((mn?TITLES_MN[pg]:TITLES[pg])||'EduMaster')+' | EduMaster Consulting Group';}
+function syncLang(){var mn=document.documentElement.classList.contains('em-mn');document.documentElement.lang=mn?'mn':'en';var d=document.querySelector('meta[name=description]');if(d)d.setAttribute('content',mn?HOME_D.mn:HOME_D.en);document.title=pgTitle(lastPage||'home');}
+new MutationObserver(syncLang).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
 var TITLES={home:'Home',families:'Study & Visa Help',schools:'Schools & Universities',pte:'PTE Practice',business:'Business',updates:'News and updates',about:'About Us',contact:'Book a consultation',visahelp:'Visa help consultation',privacy:'Privacy'};
 var h=(location.hash||'').replace('#','');
 if(TITLES[h])comp.state.page=h;
-window.addEventListener('popstate',function(){var q=(location.hash||'').replace('#','')||'home';if(TITLES[q]){comp.state.page=q;lastPage=q;window.scrollTo(0,0);window.__render();document.title=TITLES[q]+' | EduMaster Consulting Group';}});
+window.addEventListener('popstate',function(){var q=(location.hash||'').replace('#','')||'home';if(TITLES[q]){comp.state.page=q;lastPage=q;window.scrollTo(0,0);window.__render();document.title=pgTitle(q);}});
 document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('.em-pager');if(t)window.__anchSel='.em-pager';},true);
 window.__render();
 })();
