@@ -30,7 +30,7 @@ And one CNAME record: host `www`, value `<OWNER_USERNAME>.github.io`.
 Remove any old A or CNAME records for `@` and `www` that point elsewhere. DNS can take from a few minutes to 24 hours. Confirm these values against GitHub's current "Managing a custom domain for your GitHub Pages site" page before saving.
 
 ## Later changes
-Edit `index.html` and the files in `img/`, commit, and `git push`. The site updates in about a minute.
+Edit `index.html` and the files in `img/`, then run `python3 make_pages.py` (it rewrites the service folders such as `study-australia/` and `sitemap.xml` from `index.html`), commit, and `git push`. Never edit the service folders by hand. The site updates in about a minute.
 
 ## Known follow-ups (do not start without the owner's go-ahead)
 - `index.html` is large because some images are embedded in it. Splitting them into `img/` files would speed up loading.
