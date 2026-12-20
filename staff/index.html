@@ -528,9 +528,9 @@ function loginPage() {
     if (s.err) { h += '<div class="msg err" role="alert">' + esc(s.err) + '</div>'; }
     h += '<div><label class="l" for="login-email">' + L('Имэйл', 'Email') + '</label><input id="login-email" type="email" autocomplete="email" required value="' + esc(s.email) + '" placeholder="name@gmail.com"></div>' +
       '<button type="submit" class="btn"' + (s.sending ? ' disabled' : '') + '>' + (s.sending ? '<span class="spin" aria-hidden="true"></span> ' : '') + L('Нэвтрэх холбоос авах', 'Send me a sign-in link') + '</button>' +
-      '<p class="sub" style="font-size:12px">' + L('Нэвтрэх эрхийг админ олгоно.', 'Access is given by the admin.') + '</p>';
+      '';
   }
-  h += '<div class="lang" role="group" aria-label="Language" style="align-self:center;background:#F1F5FF"><button type="button" data-lang="mn" aria-pressed="' + (lang === 'mn') + '" style="color:#023088">МОН</button><button type="button" data-lang="en" aria-pressed="' + (lang === 'en') + '" style="color:#023088">ENG</button></div></form></div>';
+  h += '</form></div>';
   return h;
 }
 function noAccessPage() {
