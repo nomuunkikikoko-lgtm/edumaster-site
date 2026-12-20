@@ -32,6 +32,11 @@ Remove any old A or CNAME records for `@` and `www` that point elsewhere. DNS ca
 ## Later changes
 Edit `index.html` and the files in `img/`, then run `python3 make_pages.py` (it rewrites the service folders such as `study-australia/` and `sitemap.xml` from `index.html`), commit, and `git push`. Never edit the service folders by hand. The site updates in about a minute.
 
+## Supabase (website forms and booking)
+- `index.html` has a small `window.EMDB` script in `<head>` with the Supabase project URL and the publishable key (`sb_publishable_…`, safe to be public). Never put a secret or service_role key in this repo.
+- The booking box on the Contact page reads free times from `get_slots()` and books with `book_slot()`. The visa-help, study-insurance and travel-insurance forms save to the `website_requests` table; refusal letters go to the private `uploads` storage bucket.
+- The database setup (tables, rules, functions) is kept outside this repo and is run in the Supabase SQL Editor.
+
 ## Known follow-ups (do not start without the owner's go-ahead)
 - `index.html` is large because some images are embedded in it. Splitting them into `img/` files would speed up loading.
 - Hide the "Ажилтан" header link until the staff dashboard exists.
