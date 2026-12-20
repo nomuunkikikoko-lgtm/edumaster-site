@@ -188,7 +188,7 @@ if(window.__bk2)return;window.__bk2=1;
 function fresh(svc,ctx){return{svc:svc||'v',ctx:ctx||null,step:1,mo:0,day:null,time:'',name:'',email:'',phone:'',org:'',note:'',agree:false,err:false}}
 var S=fresh('v');
 var AV={},AVt='',AVst='',AVat=0;
-function topic(){return S.svc==='p'?'partner':(S.ctx?(S.ctx.study?'study':'visa'):'general')}
+function topic(){if(S.svc==='p')return'partner';var c=S.ctx;if(!c)return'general';if(c.study)return c.c==='au'?'study_au':c.c==='ie'?'study_ie':'general';return c.c==='au'?'visa_au':c.c==='ie'?'visa_ie':'general'}
 function ensureAv(){var tp=topic();if(AVt===tp&&(AVst==='load'||Date.now()-AVat<120000))return;loadAv(tp)}
 function loadAv(tp){if(AVt!==tp)AV={};AVt=tp;AVst='load';AVat=Date.now();
 if(!window.EMDB||!EMDB.ready()){AVst='err';return}
