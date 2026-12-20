@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>EduMaster · Ажилтны самбар</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&amp;subset=latin,cyrillic&amp;display=swap">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Montserrat,system-ui,sans-serif;background:#F6F8FC;color:#0F2A47;-webkit-font-smoothing:antialiased;font-size:14px}
+a{color:#023088}
+button,input,select,textarea{font-family:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #F5B94A;outline-offset:2px}
+.sr{position:absolute;left:-9999px}
+/* layout */
+.app{display:flex;min-height:100vh}
+.nav{flex:0 0 250px;background:#022060;color:#fff;padding:24px 16px;display:flex;flex-direction:column;gap:20px;position:sticky;top:0;height:100vh;overflow:auto}
+.nav .logo{width:150px;filter:brightness(0) invert(1);margin:0 8px}
+.nav .grp{display:flex;flex-direction:column;gap:2px}
+.nav .gt{font-size:12px;font-weight:600;color:#9DB5F0;padding:14px 12px 6px}
+.nav .gt:first-child{padding-top:0}
+.nav a.it,.nav span.it{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#C9D6F5;text-decoration:none;font-weight:500;font-size:14px;padding:11px 12px;border-radius:8px}
+.nav a.it:hover{background:#0B2F78}
+.nav a.it.on{background:#13408F;color:#fff;font-weight:600}
+.nav span.it.lock{color:#7088BF;cursor:default}
+.nav .soon{font-size:11px;font-weight:600;color:#7088BF;border:1px solid #2B4A8F;border-radius:999px;padding:1px 8px;white-space:nowrap}
+.nav .badge{background:#F5B94A;color:#3A2500;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px}
+.nav .me{margin-top:auto;display:flex;align-items:center;gap:10px;padding:14px 8px 0;border-top:1px solid #13408F}
+.av{width:34px;height:34px;border-radius:50%;background:#F5B94A;color:#3A2500;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none;object-fit:cover}
+.nav .me button{background:none;border:0;color:#C9D6F5;font-size:12px;padding:0;text-decoration:underline}
+main{flex:1;min-width:0;padding:28px 32px 48px;display:flex;flex-direction:column;gap:22px;max-width:1240px}
+.hdr{background:#023088;color:#fff;border-radius:16px;padding:22px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.hdr .d{font-size:13px;font-weight:600;color:#C9D6F5}
+.hdr h1{margin:4px 0 0;font-size:26px}
+.lang{display:flex;gap:3px;background:#022060;border-radius:999px;padding:3px}
+.lang button{font:600 12px Montserrat,system-ui,sans-serif;background:transparent;color:#C9D6F5;border:0;border-radius:999px;padding:0 12px;min-height:32px}
+.lang button[aria-pressed=true]{background:#fff;color:#022060;font-weight:700}
+.card{background:#fff;border:1px solid #DCE3F0;border-radius:12px;padding:20px}
+h2{margin:0;font-size:20px}
+.sub{font-size:13px;color:#4A5565}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.between{justify-content:space-between}
+.seg{display:flex;gap:4px;background:#F1F5FF;border-radius:999px;padding:4px;flex-wrap:wrap}
+.seg button{font:600 13px Montserrat,system-ui,sans-serif;background:transparent;color:#023088;border:0;border-radius:999px;padding:0 14px;min-height:36px}
+.seg button[aria-pressed=true]{background:#023088;color:#fff;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:600 14px Montserrat,system-ui,sans-serif;background:#fff;color:#023088;border:1px solid #C9D6F5;border-radius:999px;padding:0 14px;min-height:40px;display:inline-flex;gap:6px;align-items:center}
+.chips button[aria-pressed=true]{background:#023088;color:#fff;border-color:#023088;font-weight:700}
+.chips button small{font-size:12px;opacity:.75}
+.btn{font:700 14px Montserrat,system-ui,sans-serif;background:#023088;color:#fff;border:0;border-radius:8px;padding:0 18px;min-height:44px;display:inline-flex;align-items:center;text-decoration:none;gap:6px}
+.btn.green{background:#12805C}
+.btn.ghost{background:#fff;color:#023088;border:1px solid #9DB5F0;font-weight:600}
+.btn.link{background:none;color:#023088;padding:0 4px;font-weight:600}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.sm{min-height:38px;padding:0 14px;font-size:13px}
+input[type=text],input[type=email],input[type=search],input[type=date],input[type=url],select,textarea{font:500 14px Montserrat,system-ui,sans-serif;color:#0F2A47;background:#fff;border:1px solid #B9C6DE;border-radius:8px;min-height:44px;padding:0 12px}
+textarea{padding:10px 12px;width:100%;resize:vertical;min-height:70px}
+label.l{font-size:12px;font-weight:600;color:#4A5565;display:block;margin-bottom:4px}
+.tag{font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.msg{font-size:13px;font-weight:600;border-radius:8px;padding:10px 12px}
+.msg.ok{color:#0B5C42;background:#E3F5EE}
+.msg.err{color:#B3261E;background:#FDECEA}
+.empty{font-size:14px;color:#4A5565;padding:8px 0}
+/* appointments */
+.ap{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
+.next{flex:1 1 300px;min-width:0;background:#F1F5FF;border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.next .k{font-size:12px;font-weight:700;color:#023088}
+.next .t{font-size:32px;font-weight:700;line-height:1.1}
+.next .w{font-size:14px;font-weight:600;color:#023088}
+.next .n{font-size:17px;font-weight:700}
+.next .more{background:#fff;border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:13px}
+.days{flex:2 1 440px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.dl{font-size:12px;font-weight:700;color:#4A5565;margin-bottom:6px}
+.dl.today{color:#023088}
+.ar{display:flex;align-items:center;gap:12px;padding:8px 12px;border:1px solid #DCE3F0;background:#fff;border-radius:10px;flex-wrap:wrap;min-height:48px;margin-bottom:6px}
+.ar.free{background:#FFFBF0;border-color:#F5CF85}
+.ar .tm{font-size:14px;font-weight:700;min-width:96px}
+.ar .nm{display:flex;flex-direction:column;gap:2px;flex:1 1 200px;min-width:0}
+.ar .nm b{font-size:14px}
+.ar .nm span{font-size:12px;color:#4A5565}
+.ar.free .nm span{color:#8A5300}
+/* requests */
+.rq{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
+.rq .det{flex:999 1 520px;min-width:0}
+.rq .list{flex:1 1 340px;min-width:0;order:2;background:#fff;border:1px solid #DCE3F0;border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:2px}
+.li{font:inherit;text-align:left;width:100%;background:#fff;border:2px solid transparent;border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;color:#0F2A47}
+.li.free{background:#FFFBF0}
+.li[aria-pressed=true]{background:#F1F5FF;border-color:#023088}
+.li .top{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.li b{font-size:15px}
+.li span.s{font-size:12px;color:#4A5565}
+.li span.o{font-size:12px;font-weight:600;color:#4A5565}
+.li.free span.o{color:#8A5300}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.f{background:#F6F8FC;border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.f span{font-size:12px;color:#4A5565}
+.f b{font-size:14px;font-weight:600;word-break:break-word}
+.quote{font-size:14px;line-height:1.55;background:#F6F8FC;border-radius:8px;padding:12px 14px;white-space:pre-wrap;word-break:break-word}
+.meetbox{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#F1F5FF;border-radius:10px;padding:12px 14px}
+.sep{border-top:1px solid #EEF2F8;padding-top:16px}
+/* hours */
+.wk{display:flex;flex-direction:column;gap:8px}
+.wd{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 12px;border:1px solid #EEF2F8;border-radius:10px}
+.wd .dn{font-weight:700;min-width:110px}
+.win{display:inline-flex;align-items:center;gap:6px;background:#F1F5FF;color:#023088;font-weight:600;border-radius:999px;padding:4px 6px 4px 12px}
+.win button{background:none;border:0;color:#B3261E;font-size:16px;line-height:1;padding:4px 6px;border-radius:999px}
+.locked{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:60px 20px;color:#4A5565}
+.locked b{font-size:18px;color:#0F2A47}
+/* login */
+.login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:#F1F5FF}
+.login .box{background:#fff;border:1px solid #DCE3F0;border-radius:16px;padding:36px 32px;max-width:420px;width:100%;display:flex;flex-direction:column;gap:14px;box-shadow:0 12px 32px rgba(2,32,96,.08)}
+.login img{width:160px;align-self:center}
+.login h1{margin:6px 0 0;font-size:24px;text-align:center}
+.login p{margin:0;text-align:center;color:#4A5565;line-height:1.55}
+.login input{width:100%}
+.login .btn{justify-content:center;width:100%}
+.spin{display:inline-block;width:16px;height:16px;border:2px solid #C9D6F5;border-top-color:#023088;border-radius:50%;animation:sp 0.8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (max-width:900px){
+ .app{flex-direction:column}
+ .nav{position:static;height:auto;flex:none;padding:14px 12px;gap:10px}
+ .nav .grp{flex-direction:row;flex-wrap:wrap}
+ .nav .gt,.nav span.it.lock{display:none}
+ .nav .me{margin-top:0;padding-top:8px}
+ main{padding:16px}
+}
+</style>
+</head>
+<body>
+<div id="root" aria-live="polite"></div>
+<script>
+(function(){
+'use strict';
+/* ===================== Settings ===================== */
+var SB_URL = 'https://rtnodfvcryobndfuikvk.supabase.co';
+var SB_KEY = 'sb_publishable_-3xaXF0JvI0ksDkbYlFawQ_-t69ztca';  /* publishable key: safe to be public */
+var TZ = 'Asia/Ulaanbaatar';
+var CONSULTANTS = ['Altantsetseg', 'Erdenetsetseg'];
+var root = document.getElementById('root');
+
+/* ===================== Language ===================== */
+var lang = 'mn';
+try { lang = localStorage.getItem('em_staff_lang') || 'mn'; } catch (e) {}
+function L(mn, en) { return lang === 'en' ? en : mn; }
+function setLang(x) { lang = x; try { localStorage.setItem('em_staff_lang', x); } catch (e) {} document.documentElement.lang = x; render(); }
+
+function meetUrl(u) { return /^https:\/\/meet\.google\.com\//.test(u || '') ? u : ''; }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+/* ===================== Sign-in (Supabase Auth, email link) ===================== */
+var SKEY = 'em_staff_session';
+var session = null;
+try { session = JSON.parse(localStorage.getItem(SKEY) || 'null'); } catch (e) { session = null; }
+function saveSession(s) { session = s; try { s ? localStorage.setItem(SKEY, JSON.stringify(s)) : localStorage.removeItem(SKEY); } catch (e) {} }
+function jwtPayload(t) { try { var p = t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'); return JSON.parse(decodeURIComponent(escape(atob(p + '==='.slice((p.length + 3) % 4))))); } catch (e) { return {}; } }
+function authHeaders(extra) {
+  var h = { apikey: SB_KEY, Authorization: 'Bearer ' + (session ? session.access_token : SB_KEY) };
+  for (var k in (extra || {})) { h[k] = extra[k]; }
+  return h;
+}
+var linkError = '';
+(function readLinkFromUrl() {
+  if (!location.hash || location.hash.indexOf('access_token=') < 0 && location.hash.indexOf('error') < 0) { return; }
+  var q = {}; location.hash.slice(1).split('&').forEach(function (kv) { var i = kv.indexOf('='); if (i > 0) { q[decodeURIComponent(kv.slice(0, i))] = decodeURIComponent(kv.slice(i + 1).replace(/\+/g, ' ')); } });
+  if (q.access_token) {
+    saveSession({ access_token: q.access_token, refresh_token: q.refresh_token, expires_at: Math.floor(Date.now() / 1000) + parseInt(q.expires_in || '3600', 10) });
+  } else if (q.error || q.error_description) {
+    linkError = q.error_code === 'otp_expired' ? 'expired' : 'bad';
+  }
+  history.replaceState(null, '', location.pathname + '#home');
+})();
+function refreshIfNeeded() {
+  if (!session) { return Promise.resolve(false); }
+  var exp = session.expires_at || (jwtPayload(session.access_token).exp || 0);
+  if (exp - Date.now() / 1000 > 90) { return Promise.resolve(true); }
+  return fetch(SB_URL + '/auth/v1/token?grant_type=refresh_token', { method: 'POST', headers: { apikey: SB_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ refresh_token: session.refresh_token }) })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) {
+      if (!j || !j.access_token) { saveSession(null); return false; }
+      saveSession({ access_token: j.access_token, refresh_token: j.refresh_token, expires_at: j.expires_at || Math.floor(Date.now() / 1000) + (j.expires_in || 3600) });
+      return true;
+    }).catch(function () { return true; });
+}
+function sendLink(email) {
+  var back = location.origin + location.pathname;
+  return fetch(SB_URL + '/auth/v1/otp?redirect_to=' + encodeURIComponent(back), { method: 'POST', headers: { apikey: SB_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email, create_user: false }) })
+    .then(function (r) { if (!r.ok) { return r.json().catch(function () { return {}; }).then(function (j) { var e = new Error(j.msg || j.message || j.error_description || ('HTTP ' + r.status)); e.status = r.status; throw e; }); } });
+}
+function signOut() {
+  var s = session; saveSession(null); state.me = null;
+  if (s) { fetch(SB_URL + '/auth/v1/logout', { method: 'POST', headers: { apikey: SB_KEY, Authorization: 'Bearer ' + s.access_token } }).catch(function () {}); }
+  location.hash = '#home'; render();
+}
+
+/* ===================== Data (Supabase REST) ===================== */
+function api(method, path, body, prefer) {
+  return refreshIfNeeded().then(function (ok) {
+    if (!ok) { signOut(); throw new Error('signed_out'); }
+    var h = authHeaders({ 'Content-Type': 'application/json' });
+    if (prefer) { h.Prefer = prefer; }
+    return fetch(SB_URL + path, { method: method, headers: h, body: body ? JSON.stringify(body) : undefined });
+  }).then(function (r) {
+    if (r.status === 401) { signOut(); throw new Error('signed_out'); }
+    if (!r.ok) { return r.json().catch(function () { return {}; }).then(function (j) { var e = new Error(j.message || ('HTTP ' + r.status)); e.code = j.code; throw e; }); }
+    return r.status === 204 ? null : r.text().then(function (t) { return t ? JSON.parse(t) : null; });
+  });
+}
+function signedFileUrl(path) {
+  return api('POST', '/storage/v1/object/sign/uploads/' + path.split('/').map(encodeURIComponent).join('/'), { expiresIn: 600 })
+    .then(function (j) { var u = j && (j.signedURL || j.signedUrl); return u ? (u.indexOf('http') === 0 ? u : SB_URL + '/storage/v1' + u) : null; });
+}
+
+/* ===================== State ===================== */
+var state = {
+  me: null, staff: [], bookings: [], requests: [], hours: [], daysOff: [],
+  loading: true, loadErr: '', flash: null,
+  ap: { filter: 'all', more: false },
+  rq: { type: 'all', view: 'open', q: '', sel: '' },
+  hr: { who: '' },
+  login: { email: '', sending: false, sent: false, err: '' }
+};
+function flash(kind, text) { state.flash = { kind: kind, text: text }; render(); clearTimeout(flash.t); flash.t = setTimeout(function () { state.flash = null; render(); }, 6000); }
+function isAdmin() { return state.me && state.me.role === 'admin'; }
+
+function loadAll() {
+  var from = new Date(Date.now() - 31 * 864e5).toISOString();
+  return Promise.all([
+    api('GET', '/rest/v1/staff?select=name,role,email,gives_consultations,active&active=eq.true&order=name'),
+    api('GET', '/rest/v1/bookings?select=*&starts_at=gte.' + encodeURIComponent(from) + '&order=starts_at.asc&limit=500'),
+    api('GET', '/rest/v1/website_requests?select=*&order=created_at.desc&limit=300'),
+    api('GET', '/rest/v1/consult_hours?select=*&order=weekday,start_time'),
+    api('GET', '/rest/v1/days_off?select=*&order=day')
+  ]).then(function (r) {
+    state.staff = r[0] || []; state.bookings = r[1] || []; state.requests = r[2] || []; state.hours = r[3] || []; state.daysOff = r[4] || [];
+    var email = (jwtPayload(session.access_token).email || '').toLowerCase();
+    state.me = state.staff.filter(function (s) { return (s.email || '').toLowerCase() === email; })[0] || null;
+    state.loading = false; state.loadErr = state.me ? '' : 'noaccess';
+    if (!state.hr.who && state.me) { state.hr.who = state.me.gives_consultations ? state.me.name : CONSULTANTS[0]; }
+    render();
+  }).catch(function (e) { if (e.message !== 'signed_out') { state.loading = false; state.loadErr = 'net'; render(); } });
+}
+
+/* ===================== Dates ===================== */
+var fmtParts = function (d) {
+  var p = {}; new Intl.DateTimeFormat('en-GB', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', weekday: 'short', hour12: false }).formatToParts(d).forEach(function (x) { p[x.type] = x.value; });
+  return p;
+};
+var WD_MN = { Mon: 'Даваа', Tue: 'Мягмар', Wed: 'Лхагва', Thu: 'Пүрэв', Fri: 'Баасан', Sat: 'Бямба', Sun: 'Ням' };
+var WD_EN = { Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday', Sun: 'Sunday' };
+var MON_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+function dayKey(d) { var p = fmtParts(d); return p.year + '-' + p.month + '-' + p.day; }
+function hhmm(d) { var p = fmtParts(d); return (p.hour === '24' ? '00' : p.hour) + ':' + p.minute; }
+function dayLabel(d) { var p = fmtParts(d); return lang === 'en' ? WD_EN[p.weekday] + ' ' + (+p.day) + ' ' + MON_EN[+p.month - 1].slice(0, 3) : WD_MN[p.weekday] + ', ' + p.month + '/' + p.day; }
+function longDate(d) { var p = fmtParts(d); return lang === 'en' ? WD_EN[p.weekday] + ', ' + (+p.day) + ' ' + MON_EN[+p.month - 1] + ' ' + p.year : p.year + ' оны ' + (+p.month) + '-р сарын ' + (+p.day) + ', ' + WD_MN[p.weekday]; }
+function whenShort(iso) { var d = new Date(iso), today = dayKey(new Date()), yest = dayKey(new Date(Date.now() - 864e5)), k = dayKey(d); return (k === today ? L('Өнөөдөр', 'Today') : k === yest ? L('Өчигдөр', 'Yesterday') : dayLabel(d)) + ' ' + hhmm(d); }
+
+/* ===================== Labels ===================== */
+var TOPIC = {
+  study_au: ['Суралцах · Австрали', 'Study · Australia', '#F1F5FF', '#023088'], study_ie: ['Суралцах · Ирланд', 'Study · Ireland', '#F1F5FF', '#023088'],
+  study: ['Суралцах', 'Study', '#F1F5FF', '#023088'], visa_au: ['Виз · Австрали', 'Visa · Australia', '#FFF4DB', '#8A5300'],
+  visa_ie: ['Виз · Ирланд', 'Visa · Ireland', '#FFF4DB', '#8A5300'], visa: ['Виз', 'Visa', '#FFF4DB', '#8A5300'],
+  partner: ['Хамтын ажиллагаа', 'Partnership', '#E3F5EE', '#0B5C42'], general: ['Ерөнхий', 'General', '#EEF2F8', '#4A5565']
+};
+function topicL(t) { var x = TOPIC[t] || [t, t]; return L(x[0], x[1]); }
+var FORM = { booking: ['Цаг захиалга', 'Booking'], visa_help: ['Визийн тусламж', 'Visa help'], study_insurance: ['Суралцагчийн даатгал', 'Study insurance'], travel_insurance: ['Аяллын даатгал', 'Travel insurance'], contact: ['Холбоо барих', 'Contact'] };
+var RST = { new: ['Шинэ', 'New', '#FDECEA', '#B42318'], contacted: ['Холбогдсон', 'Contacted', '#FFF4DB', '#6B4200'], meeting: ['Уулзалт товлосон', 'Meeting booked', '#F1F5FF', '#023088'], quote: ['Үнийн санал илгээсэн', 'Quote sent', '#F2EAFB', '#5B2A86'], student: ['Оюутан болсон', 'Became a student', '#E3F5EE', '#0B5C42'], closed: ['Хаагдсан', 'Closed', '#EEF2F8', '#4A5565'] };
+var BST = { booked: ['Товлосон', 'Booked', '#F1F5FF', '#023088'], done: ['Болсон', 'Done', '#E3F5EE', '#0B5C42'], no_show: ['Ирээгүй', 'No-show', '#FDECEA', '#B42318'], cancelled: ['Цуцалсан', 'Cancelled', '#EEF2F8', '#4A5565'] };
+var COUNTRY = { au: ['Австрали', 'Australia'], ie: ['Ирланд', 'Ireland'], nz: ['Шинэ Зеланд', 'New Zealand'], ns: ['Бусад улс', 'Another country'] };
+var FIELD = { where: ['Хаана', 'Where'], course_start: ['Хичээл эхлэх', 'Course starts'], course_length: ['Хөтөлбөрийн хугацаа', 'Course length'], trip_length: ['Аяллын хугацаа', 'Trip length'], people: ['Хүний тоо', 'People'], ages: ['Нас', 'Ages'], need: ['Юу болсон', 'What happened'], country: ['Улс', 'Country'], visa_country: ['Улс', 'Country'], visa_type: ['Визийн төрөл', 'Visa type'] };
+function fieldVal(k, v) {
+  if (k === 'need') { return v === 'visa_refused' ? L('Виз татгалзсан', 'Visa refused') : L('Өөр зүйл', 'Something else'); }
+  if ((k === 'country' || k === 'visa_country') && COUNTRY[v]) { return L(COUNTRY[v][0], COUNTRY[v][1]); }
+  return v;
+}
+function tag(x) { return '<span class="tag" style="background:' + x[2] + ';color:' + x[3] + '">' + esc(L(x[0], x[1])) + '</span>'; }
+function initials(n) { return esc((n || '?').slice(0, 1).toUpperCase()); }
+
+/* ===================== Actions ===================== */
+function patchRow(table, id, body, extraFilter) {
+  return api('PATCH', '/rest/v1/' + table + '?id=eq.' + id + (extraFilter || ''), body, 'return=representation').then(function (rows) {
+    if (!rows || !rows.length) { var e = new Error('gone'); e.code = 'gone'; throw e; }
+    var list = table === 'bookings' ? state.bookings : state.requests;
+    for (var i = 0; i < list.length; i++) { if (list[i].id === id) { list[i] = rows[0]; } }
+    return rows[0];
+  });
+}
+function takeBooking(id) {
+  patchRow('bookings', id, { consultant: state.me.name }, '&consultant=is.null')
+    .then(function () { flash('ok', L('Энэ уулзалт танд шилжлээ.', 'This appointment is yours now.')); })
+    .catch(function (e) { flash('err', e.code === 'gone' ? L('Өөр хүн түрүүлж авчихжээ.', 'Someone else took it first.') : e.code === '23505' ? L('Тэр цагт танд өөр уулзалт байна.', 'You already have an appointment at that time.') : L('Хадгалж чадсангүй. Дахин оролдоно уу.', 'Could not save. Please try again.')); loadAll(); });
+}
+function assignBooking(id, who) {
+  patchRow('bookings', id, { consultant: who || null })
+    .then(function () { flash('ok', who ? L(who + '-д оноолоо.', 'Given to ' + who + '.') : L('Хариуцагчгүй болголоо.', 'Now not taken.')); })
+    .catch(function (e) { flash('err', e.code === '23505' ? L(who + '-д тэр цагт өөр уулзалт байна.', who + ' already has an appointment at that time.') : L('Хадгалж чадсангүй.', 'Could not save.')); loadAll(); });
+}
+
+/* ===================== Render: shell ===================== */
+var NAV = [
+  ['g', 'Оюутан ба виз', 'Students and visas'],
+  ['home', 'Нүүр', 'Home'],
+  ['lock', 'Оюутнууд', 'Students'], ['lock', 'Төгсөгчид', 'Alumni'], ['lock', 'Визийн жагсаалт ба агентууд', 'Visa checklists and agents'],
+  ['lock', 'Хамтрагч сургуулиуд', 'Partner schools'], ['lock', 'PTE хичээл', 'PTE classes'],
+  ['requests', 'Вэбсайтын хүсэлт', 'Website requests'], ['hours', 'Зөвлөгөөний цаг', 'Consultation hours'],
+  ['lock', 'Нийтийн имэйл', 'Shared inbox'],
+  ['g', 'Санхүү', 'Money'], ['lock', 'Зуучлалын шимтгэл', 'Commissions'], ['lock', 'Орлого, зарлага', 'Money in and out'],
+  ['g', 'Баг ба тохиргоо', 'Team and settings'], ['lock', 'Багийн ажил', 'Team'], ['lock', 'Ажилтан ба эрх', 'Staff and access']
+];
+function page() { var h = (location.hash || '#home').slice(1).split('?')[0]; return ['home', 'requests', 'hours'].indexOf(h) >= 0 ? h : 'home'; }
+function newCount() {
+  var me = state.me ? state.me.name : '';
+  return state.requests.filter(function (r) { return r.status === 'new' && (isAdmin() || r.owner === me || !r.owner); }).length;
+}
+function shell(inner) {
+  var p = page(), n = newCount();
+  var nav = NAV.map(function (x) {
+    if (x[0] === 'g') { return '<span class="gt">' + esc(L(x[1], x[2])) + '</span>'; }
+    if (x[0] === 'lock') { return '<span class="it lock" aria-disabled="true">' + esc(L(x[1], x[2])) + ' <span class="soon">' + L('Удахгүй', 'Soon') + '</span></span>'; }
+    var badge = x[0] === 'requests' && n ? ' <span class="badge">' + n + '</span>' : '';
+    return '<a class="it' + (p === x[0] ? ' on' : '') + '" href="#' + x[0] + '"' + (p === x[0] ? ' aria-current="page"' : '') + '>' + esc(L(x[1], x[2])) + badge + '</a>';
+  }).join('');
+  var me = state.me;
+  return '<div class="app"><nav class="nav" aria-label="' + L('Үндсэн цэс', 'Main menu') + '"><img class="logo" src="/img/emb/9edb972cf0.svg" alt="EduMaster"><div class="grp">' + nav + '</div>' +
+    '<div class="me"><span class="av">' + initials(me.name) + '</span><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:13px;font-weight:600">' + esc(me.name) + '</span><button type="button" data-act="signout">' + L('Гарах', 'Sign out') + '</button></div></div></nav>' +
+    '<main>' + header() + (state.flash ? '<div class="msg ' + state.flash.kind + '" role="status">' + esc(state.flash.text) + '</div>' : '') + inner + '</main></div>';
+}
+function header() {
+  var me = state.me, role = { admin: L('Админ', 'Admin'), staff: L('Ажилтан', 'Staff'), accountant: L('Нягтлан', 'Accountant'), agent: L('Агент', 'Agent') }[me.role] || '';
+  return '<header class="hdr"><div><div class="d">' + esc(longDate(new Date())) + '</div><h1>' + esc(L('Сайн байна уу, ' + me.name, 'Good to see you, ' + me.name)) + '</h1><div class="d" style="margin-top:4px">' + esc(role) + '</div></div>' +
+    '<div class="row"><div class="lang" role="group" aria-label="' + L('Хэл', 'Language') + '"><button type="button" data-lang="mn" aria-pressed="' + (lang === 'mn') + '">МОН</button><button type="button" data-lang="en" aria-pressed="' + (lang === 'en') + '">ENG</button></div></div></header>';
+}
+
+/* ===================== Render: Home ===================== */
+function homePage() {
+  var me = state.me.name, admin = isAdmin(), now = Date.now();
+  var horizon = now + 14 * 864e5;
+  var upcoming = state.bookings.filter(function (b) { var t = new Date(b.ends_at).getTime(); return b.status === 'booked' && t >= now && new Date(b.starts_at).getTime() <= horizon; });
+  var visible = upcoming.filter(function (b) { return admin || b.consultant === me || !b.consultant; });
+  var f = state.ap.filter;
+  if (admin && f !== 'all') { visible = visible.filter(function (b) { return f === 'none' ? !b.consultant : b.consultant === f; }); }
+  var mine = upcoming.filter(function (b) { return b.consultant === me; });
+  var free = upcoming.filter(function (b) { return !b.consultant; });
+  var todayK = dayKey(new Date());
+  var todayN = (admin ? upcoming : mine).filter(function (b) { return dayKey(new Date(b.starts_at)) === todayK; }).length;
+  var sum = admin ? L('Ирэх 2 долоо хоногт ' + upcoming.length + ' · өнөөдөр ' + todayN + ' · хариуцагчгүй ' + free.length, upcoming.length + ' in the next 2 weeks · ' + todayN + ' today · ' + free.length + ' not taken yet')
+    : L('Өнөөдөр ' + todayN + ' · ирэх 2 долоо хоногт ' + mine.length + ' · хариуцагчгүй ' + free.length, todayN + ' today · ' + mine.length + ' in the next 2 weeks · ' + free.length + ' not taken yet');
+  var h = '<section class="card" aria-labelledby="h-ap" style="display:flex;flex-direction:column;gap:16px"><div class="row between"><div><h2 id="h-ap">' +
+    (admin ? L('Вэбсайтаас захиалсан уулзалт · баг', 'Website appointments · team') : L('Вэбсайтаас захиалсан таны уулзалт', 'Your website appointments')) + '</h2><div class="sub" style="margin-top:4px">' + esc(sum) + '</div></div><div class="row">';
+  if (admin) {
+    h += '<div class="seg" role="group" aria-label="' + L('Хэний уулзалт', 'Whose appointments') + '">' + [['all', 'Бүгд', 'Everyone']].concat(CONSULTANTS.map(function (c) { return [c, c, c]; })).concat([['none', 'Хариуцагчгүй', 'Not taken']]).map(function (x) {
+      return '<button type="button" data-apf="' + esc(x[0]) + '" aria-pressed="' + (f === x[0]) + '">' + esc(L(x[1], x[2])) + '</button>'; }).join('') + '</div>';
+  }
+  h += '<a href="#hours" style="font-size:13px;font-weight:600">' + (admin ? L('Зөвлөгөөний цаг →', 'Consultation hours →') : L('Миний зөвлөгөөний цаг →', 'My consultation hours →')) + '</a></div></div>';
+  /* next appointment */
+  var pool = admin ? visible.filter(function (b) { return b.consultant; }) : mine;
+  var nb = pool[0];
+  h += '<div class="ap">';
+  if (nb) {
+    var st = new Date(nb.starts_at), diff = Math.round((st.getTime() - now) / 60000), sameDay = dayKey(st) === todayK;
+    var when = diff <= 0 ? L('одоо', 'now') : sameDay ? (diff >= 60 ? L(Math.floor(diff / 60) + ' цаг ', 'in ' + Math.floor(diff / 60) + ' h ') : (lang === 'en' ? 'in ' : '')) + (diff % 60) + L(' минутын дараа', ' min') : dayLabel(st);
+    var subtxt = detailLine(nb) + (admin ? ' · ' + nb.consultant : '');
+    var more = state.ap.more;
+    var ml = meetUrl(nb.meet_link);
+    var goHref = !admin && ml ? esc(ml) : '#requests?id=b:' + nb.id;
+    h += '<div class="next"><span class="k">' + (admin ? L('ДАРААГИЙН УУЛЗАЛТ', 'NEXT APPOINTMENT') : L('ТАНЫ ДАРААГИЙН УУЛЗАЛТ', 'YOUR NEXT APPOINTMENT')) + '</span>' +
+      '<div class="row" style="align-items:baseline;gap:10px"><span class="t">' + hhmm(st) + '</span><span class="w">' + esc(when) + '</span></div>' +
+      '<span class="n">' + esc(nb.name) + '</span><span style="font-size:14px;color:#4A5565">' + esc(subtxt) + '</span>' +
+      (more ? '<div class="more">' + (nb.note ? '<span>“' + esc(nb.note) + '”</span>' : '') + (nb.org ? '<span>' + esc(nb.org) + '</span>' : '') + '<span style="color:#4A5565">' + esc([nb.phone, nb.email].filter(Boolean).join(' · ')) + '</span></div>' : '') +
+      '<div class="row" style="padding-top:6px;gap:14px"><a class="btn" href="' + goHref + '"' + (!admin && ml ? ' target="_blank" rel="noopener"' : '') + '>' + (!admin && ml ? L('Google Meet-д нэгдэх', 'Join Google Meet') : L('Хүсэлт нээх', 'Open request')) + '</a>' +
+      '<button type="button" class="btn link" data-act="more" aria-expanded="' + more + '">' + (more ? L('Хураах', 'Hide details') : L('Дэлгэрэнгүй', 'Details')) + '</button></div></div>';
+  }
+  /* list by day */
+  h += '<div class="days">';
+  if (!visible.length) { h += '<div class="empty">' + L('Ирэх 2 долоо хоногт уулзалт алга.', 'No appointments in the next 2 weeks.') + '</div>'; }
+  var groups = {}, order = [];
+  visible.forEach(function (b) { var k = dayKey(new Date(b.starts_at)); if (!groups[k]) { groups[k] = []; order.push(k); } groups[k].push(b); });
+  order.forEach(function (k) {
+    var d0 = new Date(groups[k][0].starts_at);
+    h += '<div><div class="dl' + (k === todayK ? ' today' : '') + '">' + esc(dayLabel(d0)) + (k === todayK ? L(' · өнөөдөр', ' · today') : '') + '</div>';
+    groups[k].forEach(function (b) {
+      var isFree = !b.consultant, t = TOPIC[b.topic] || TOPIC.general;
+      var meta = (admin ? (isFree ? L('Хариуцагчгүй', 'Not taken yet') : b.consultant) + ' · ' : (isFree ? L('Хариуцагчгүй', 'Not taken yet') + ' · ' : '')) + detailLine(b);
+      h += '<div class="ar' + (isFree ? ' free' : '') + '"><span class="tm">' + hhmm(new Date(b.starts_at)) + '–' + hhmm(new Date(b.ends_at)) + '</span><span class="nm"><a href="#requests?id=b:' + b.id + '" style="font-size:14px;font-weight:700;color:#0F2A47">' + esc(b.name) + '</a><span>' + esc(meta) + '</span></span>' + tag(t);
+      if (isFree && !admin) { h += '<button type="button" class="btn sm" data-take="' + b.id + '">' + L('Би авъя', 'I\'ll take it') + '</button>'; }
+      if (isFree && admin) { h += '<select aria-label="' + L('Хэнд оноох', 'Give to') + '" data-assign="' + b.id + '"><option value="">' + L('Хэнд оноох…', 'Give to…') + '</option>' + CONSULTANTS.map(function (c) { return '<option value="' + c + '">' + c + '</option>'; }).join('') + '</select>'; }
+      if (!isFree && !admin && meetUrl(b.meet_link)) { h += '<a href="' + esc(meetUrl(b.meet_link)) + '" target="_blank" rel="noopener" style="font-size:13px;font-weight:600">Meet ↗</a>'; }
+      h += '</div>';
+    });
+    h += '</div>';
+  });
+  h += '</div></div></section>';
+  return h;
+}
+function detailLine(b) {
+  var d = b.details || {}, parts = [];
+  if (d.visa_country && COUNTRY[d.visa_country]) { parts.push(L(COUNTRY[d.visa_country][0], COUNTRY[d.visa_country][1])); }
+  if (d.country && COUNTRY[d.country]) { parts.push(L(COUNTRY[d.country][0], COUNTRY[d.country][1])); }
+  if (d.visa_type) { parts.push(d.visa_type); }
+  if (b.org) { parts.push(b.org); }
+  return parts.length ? parts.join(' · ') : topicL(b.topic);
+}
+
+/* ===================== Render: Requests ===================== */
+function allItems() {
+  var me = state.me.name, admin = isAdmin();
+  var items = state.requests.map(function (r) { return { kind: 'r', key: 'r:' + r.id, row: r, type: r.form_type, name: r.name, phone: r.phone, email: r.email, owner: r.owner || '', created: r.created_at, open: r.status !== 'student' && r.status !== 'closed', st: RST[r.status] || RST.new }; });
+  state.bookings.forEach(function (b) { items.push({ kind: 'b', key: 'b:' + b.id, row: b, type: 'booking', name: b.name, phone: b.phone, email: b.email, owner: b.consultant || '', created: b.created_at, open: b.status === 'booked', st: BST[b.status] || BST.booked }); });
+  return items.filter(function (x) { return admin || x.owner === me || !x.owner; });
+}
+function requestsPage() {
+  var s = state.rq, q = s.q.trim().toLowerCase();
+  var base = allItems().filter(function (x) { return s.view === 'open' ? x.open : !x.open; });
+  var counts = { all: base.length }; base.forEach(function (x) { counts[x.type] = (counts[x.type] || 0) + 1; });
+  var shown = base.filter(function (x) { return (s.type === 'all' || x.type === s.type) && (!q || (x.name + ' ' + (x.phone || '') + ' ' + (x.email || '')).toLowerCase().indexOf(q) >= 0); });
+  shown.sort(function (a, b) { var fa = a.owner ? 1 : 0, fb = b.owner ? 1 : 0; if (fa !== fb) { return fa - fb; } return new Date(b.created) - new Date(a.created); });
+  var hashId = (location.hash.split('id=')[1] || '');
+  if (hashId && hashId !== s.sel) { s.sel = hashId; var target = allItems().filter(function (x) { return x.key === hashId; })[0]; if (target) { s.view = target.open ? 'open' : 'done'; s.type = 'all'; return requestsPage(); } }
+  var sel = shown.filter(function (x) { return x.key === s.sel; })[0] || shown[0];
+  var all = allItems(), newN = all.filter(function (x) { return x.kind === 'r' && x.row.status === 'new'; }).length, freeN = all.filter(function (x) { return x.open && !x.owner; }).length;
+  var h = '<div class="row between"><div><h1 style="margin:0;font-size:28px">' + L('Вэбсайтын хүсэлтүүд', 'Website requests') + '</h1><div class="sub" style="margin-top:4px;font-size:14px">' +
+    esc(isAdmin() ? L(newN + ' шинэ · ' + freeN + ' хариуцагчгүй', newN + ' new · ' + freeN + ' not taken yet') : L('Таных ба хариуцагчгүй · ' + newN + ' шинэ', 'Yours and the ones nobody has taken · ' + newN + ' new')) + '</div></div>' +
+    '<div style="flex:0 1 320px;min-width:220px"><label class="sr" for="rq-q">' + L('Хүсэлт хайх', 'Search requests') + '</label><input id="rq-q" type="search" value="' + esc(s.q) + '" placeholder="' + L('Нэр, утас эсвэл имэйл', 'Name, phone or email') + '" style="width:100%"></div></div>';
+  h += '<div class="row between"><div class="chips" role="group" aria-label="' + L('Маягт', 'Form') + '">' + [['all', 'Бүгд', 'All'], ['booking'].concat(FORM.booking), ['visa_help'].concat(FORM.visa_help), ['study_insurance'].concat(FORM.study_insurance), ['travel_insurance'].concat(FORM.travel_insurance)].map(function (x) {
+    return '<button type="button" data-rqt="' + x[0] + '" aria-pressed="' + (s.type === x[0]) + '">' + esc(L(x[1], x[2])) + ' <small>' + (counts[x[0]] || 0) + '</small></button>'; }).join('') + '</div>' +
+    '<div class="seg" role="group" aria-label="' + L('Харуулах', 'Show') + '">' + [['open', 'Нээлттэй', 'Open'], ['done', 'Дууссан', 'Done']].map(function (x) { return '<button type="button" data-rqv="' + x[0] + '" aria-pressed="' + (s.view === x[0]) + '">' + L(x[1], x[2]) + '</button>'; }).join('') + '</div></div>';
+  h += '<div class="rq"><div class="det">' + (sel ? detail(sel) : '<div class="card empty" style="text-align:center;padding:40px">' + L('Жагсаалтаас хүсэлт сонгоно уу.', 'Pick a request from the list.') + '</div>') + '</div>';
+  h += '<div class="list"><span class="sub" style="padding:10px 12px;font-weight:600">' + shown.length + ' ' + L('хүсэлт', shown.length === 1 ? 'request' : 'requests') + '</span>';
+  if (!shown.length) { h += '<span class="empty" style="padding:12px">' + L('Энд хүсэлт алга.', 'Nothing here.') + '</span>'; }
+  shown.forEach(function (x) {
+    var free = !x.owner && x.open;
+    h += '<button type="button" class="li' + (free ? ' free' : '') + '" data-rqsel="' + x.key + '" aria-pressed="' + (sel && sel.key === x.key) + '"><span class="top"><b>' + esc(x.name) + '</b>' + tag(x.st) + '</span>' +
+      '<span class="s">' + esc(L(FORM[x.type][0], FORM[x.type][1]) + ' · ' + whenShort(x.created)) + '</span><span class="o">' + esc(!x.owner ? L('Хариуцагчгүй', 'Not taken yet') : x.owner === state.me.name ? L('Та', 'You') : x.owner) + '</span></button>';
+  });
+  h += '</div></div>';
+  return h;
+}
+function detail(x) {
+  var r = x.row, admin = isAdmin(), me = state.me.name, d = r.details || {};
+  var h = '<section class="card" aria-labelledby="h-req" style="display:flex;flex-direction:column;gap:18px">';
+  h += '<div class="row between" style="align-items:flex-start"><div style="min-width:0"><div style="font-size:12px;font-weight:700;color:#023088">' + esc(L(FORM[x.type][0], FORM[x.type][1]) + ' · ' + whenShort(x.created)) + '</div>' +
+    '<h2 id="h-req" style="font-size:24px;margin-top:4px">' + esc(x.name) + '</h2><div class="sub" style="font-size:14px;margin-top:4px">' + esc([x.phone, x.email].filter(Boolean).join(' · ')) + '</div></div>' + tag(x.st) + '</div>';
+  if (x.kind === 'b') {
+    var st = new Date(r.starts_at);
+    h += '<div class="meetbox"><span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;font-weight:700;color:#023088">' + L('ОНЛАЙН УУЛЗАЛТ', 'ONLINE MEETING') + '</span><span style="font-size:15px;font-weight:700">' + esc(dayLabel(st) + ', ' + hhmm(st) + '–' + hhmm(new Date(r.ends_at))) + '</span></span>' +
+      (meetUrl(r.meet_link) ? '<a class="btn ghost sm" href="' + esc(meetUrl(r.meet_link)) + '" target="_blank" rel="noopener">Google Meet ↗</a>' : '') + '</div>';
+  }
+  var fields = [];
+  if (x.kind === 'b') { fields.push([L('Сэдэв', 'Topic'), topicL(r.topic)]); if (r.org) { fields.push([L('Байгууллага', 'Organisation'), r.org]); } }
+  Object.keys(d).forEach(function (k) { if (k === 'file' || d[k] === '' || d[k] == null) { return; } fields.push([FIELD[k] ? L(FIELD[k][0], FIELD[k][1]) : k, fieldVal(k, d[k])]); });
+  var text = x.kind === 'b' ? r.note : r.message;
+  h += '<div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:13px;font-weight:700">' + L('Үйлчлүүлэгчийн бөглөсөн', 'What they told us') + '</span>';
+  if (fields.length) { h += '<div class="fields">' + fields.map(function (f) { return '<div class="f"><span>' + esc(f[0]) + '</span><b>' + esc(f[1]) + '</b></div>'; }).join('') + '</div>'; }
+  if (text) { h += '<div class="quote">“' + esc(text) + '”</div>'; }
+  if (d.file) { h += '<button type="button" class="btn link" data-file="' + esc(d.file) + '" style="align-self:flex-start;padding:0">📄 ' + L('Хавсаргасан захидлыг нээх', 'Open the attached letter') + '</button>'; }
+  h += '</div>';
+  /* owner + status */
+  h += '<div class="row sep" style="align-items:flex-end">';
+  if (admin) {
+    var opts = x.kind === 'b' ? CONSULTANTS : state.staff.filter(function (s) { return s.role !== 'agent'; }).map(function (s) { return s.name; });
+    h += '<div><label class="l" for="rq-owner">' + L('Хариуцагч', 'In charge') + '</label><select id="rq-owner" data-owner="' + x.key + '"><option value=""' + (!x.owner ? ' selected' : '') + '>' + L('Хариуцагчгүй', 'Not taken yet') + '</option>' +
+      opts.map(function (n) { return '<option value="' + esc(n) + '"' + (x.owner === n ? ' selected' : '') + '>' + esc(n) + '</option>'; }).join('') + '</select></div>';
+  } else if (x.owner) {
+    h += '<div><span class="l">' + L('Хариуцагч', 'In charge') + '</span><b style="display:inline-flex;min-height:44px;align-items:center">' + esc(x.owner === me ? L('Та', 'You') : x.owner) + '</b></div>';
+  }
+  if (!x.owner && x.open) { h += '<button type="button" class="btn green" data-takeitem="' + x.key + '">' + L('Би авъя', 'I\'ll take it') + '</button>'; }
+  var canEdit = admin || x.owner === me;
+  var STS = x.kind === 'b' ? BST : RST;
+  h += '<div><label class="l" for="rq-status">' + L('Төлөв', 'Status') + '</label><select id="rq-status" data-status="' + x.key + '"' + (canEdit ? '' : ' disabled') + '>' + Object.keys(STS).map(function (k) { return '<option value="' + k + '"' + (r.status === k ? ' selected' : '') + '>' + esc(L(STS[k][0], STS[k][1])) + '</option>'; }).join('') + '</select></div></div>';
+  if (x.kind === 'b' && canEdit) {
+    h += '<div><label class="l" for="rq-meet">' + L('Google Meet линк', 'Google Meet link') + '</label><div class="row" style="gap:8px"><input id="rq-meet" type="url" value="' + esc(r.meet_link || '') + '" placeholder="https://meet.google.com/…" style="flex:1 1 260px"><button type="button" class="btn ghost sm" data-savemeet="' + r.id + '">' + L('Хадгалах', 'Save') + '</button></div></div>';
+  }
+  var noteVal = x.kind === 'b' ? r.outcome : r.staff_note;
+  h += '<div><label class="l" for="rq-note">' + (x.kind === 'b' ? L('Уулзалтын үр дүн, тэмдэглэл', 'Meeting outcome and notes') : L('Багт зориулсан тэмдэглэл', 'Note for the team')) + '</label><textarea id="rq-note"' + (canEdit ? '' : ' disabled') + ' placeholder="' + L('ж.нь Залгасан, Баасан гарагт бичиг баримтаа илгээнэ', 'e.g. Called, will send documents on Friday') + '">' + esc(noteVal || '') + '</textarea>' +
+    (canEdit ? '<div style="margin-top:8px"><button type="button" class="btn ghost sm" data-savenote="' + x.key + '">' + L('Тэмдэглэл хадгалах', 'Save note') + '</button></div>' : '') + '</div>';
+  var mailTo = x.email ? 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(x.email) + '&su=' + encodeURIComponent('EduMaster') : '';
+  h += '<div class="row">' + (mailTo ? '<a class="btn" href="' + mailTo + '" target="_blank" rel="noopener">' + L('Gmail-ээр хариулах ↗', 'Reply in Gmail ↗') + '</a>' : '') +
+    (x.phone ? '<a class="btn ghost" href="tel:' + esc(x.phone.replace(/\s/g, '')) + '">' + L('Залгах', 'Call') + ' ' + esc(x.phone) + '</a>' : '') + '</div>';
+  h += '</section>';
+  return h;
+}
+
+/* ===================== Render: Hours ===================== */
+var WEEK = [[1, 'Даваа', 'Monday'], [2, 'Мягмар', 'Tuesday'], [3, 'Лхагва', 'Wednesday'], [4, 'Пүрэв', 'Thursday'], [5, 'Баасан', 'Friday'], [6, 'Бямба', 'Saturday'], [7, 'Ням', 'Sunday']];
+var TIMES = []; for (var hh = 7; hh <= 21; hh++) { TIMES.push((hh < 10 ? '0' : '') + hh + ':00'); if (hh < 21) { TIMES.push((hh < 10 ? '0' : '') + hh + ':30'); } }
+function hoursPage() {
+  var admin = isAdmin(), who = state.hr.who;
+  var canEdit = admin || who === state.me.name;
+  var h = '<div><h1 style="margin:0;font-size:28px">' + L('Зөвлөгөөний цаг', 'Consultation hours') + '</h1><div class="sub" style="margin-top:4px;font-size:14px">' + L('Үнэгүй онлайн зөвлөгөө · Google Meet. Энд тохируулсан цагийг вэбсайтын цаг захиалгад шууд харуулна.', 'Free online consultations · Google Meet. The website booking box shows exactly these hours.') + '</div></div>';
+  h += '<div class="seg" role="group" aria-label="' + L('Хэний цаг', 'Whose hours') + '" style="align-self:flex-start">' + CONSULTANTS.map(function (c) { return '<button type="button" data-hrwho="' + c + '" aria-pressed="' + (who === c) + '">' + esc(c) + (c === state.me.name ? L(' (та)', ' (you)') : '') + '</button>'; }).join('') + '</div>';
+  h += '<section class="card" style="display:flex;flex-direction:column;gap:12px"><h2>' + L('Долоо хоног бүрийн цаг', 'Weekly hours') + '</h2><div class="wk">';
+  WEEK.forEach(function (w) {
+    var wins = state.hours.filter(function (x) { return x.staff_name === who && x.weekday === w[0]; });
+    h += '<div class="wd"><span class="dn">' + esc(L(w[1], w[2])) + '</span>';
+    if (!wins.length) { h += '<span class="sub">' + L('Ажиллахгүй', 'Off') + '</span>'; }
+    wins.forEach(function (x) { h += '<span class="win">' + x.start_time.slice(0, 5) + '–' + x.end_time.slice(0, 5) + (canEdit ? '<button type="button" aria-label="' + L('Устгах', 'Remove') + '" data-delwin="' + x.id + '">×</button>' : '') + '</span>'; });
+    if (canEdit) {
+      h += '<span class="row" style="gap:6px;margin-left:auto"><label class="sr" for="ws' + w[0] + '">' + L('Эхлэх', 'From') + '</label><select id="ws' + w[0] + '">' + TIMES.map(function (t) { return '<option' + (t === '10:00' ? ' selected' : '') + '>' + t + '</option>'; }).join('') + '</select>–<label class="sr" for="we' + w[0] + '">' + L('Дуусах', 'To') + '</label><select id="we' + w[0] + '">' + TIMES.map(function (t) { return '<option' + (t === '13:00' ? ' selected' : '') + '>' + t + '</option>'; }).join('') + '</select><button type="button" class="btn ghost sm" data-addwin="' + w[0] + '">' + L('Нэмэх', 'Add') + '</button></span>';
+    }
+    h += '</div>';
+  });
+  h += '</div></section>';
+  var today = dayKey(new Date());
+  var offs = state.daysOff.filter(function (x) { return x.staff_name === who && x.day >= today; });
+  h += '<section class="card" style="display:flex;flex-direction:column;gap:12px"><h2>' + L('Чөлөөтэй өдрүүд', 'Days off') + '</h2><div class="sub">' + L('Эдгээр өдөр вэбсайтад цаг харагдахгүй.', 'No times are shown on the website on these days.') + '</div><div class="row">';
+  if (!offs.length) { h += '<span class="sub">' + L('Төлөвлөсөн чөлөө алга.', 'No days off planned.') + '</span>'; }
+  offs.forEach(function (x) { h += '<span class="win">' + esc(dayLabel(new Date(x.day + 'T12:00:00+08:00'))) + (canEdit ? '<button type="button" aria-label="' + L('Устгах', 'Remove') + '" data-deloff="' + x.day + '">×</button>' : '') + '</span>'; });
+  h += '</div>';
+  if (canEdit) { h += '<div class="row"><label class="sr" for="off-day">' + L('Өдөр', 'Day') + '</label><input id="off-day" type="date" min="' + today + '"><button type="button" class="btn ghost sm" data-addoff="1">' + L('Чөлөө нэмэх', 'Add day off') + '</button></div>'; }
+  h += '</section>';
+  return h;
+}
+
+/* ===================== Render: login / states ===================== */
+function loginPage() {
+  var s = state.login;
+  var h = '<div class="login"><form class="box" id="login-form" novalidate><img src="/img/emb/9edb972cf0.svg" alt="EduMaster"><h1>' + L('Ажилтны нэвтрэх', 'Staff sign in') + '</h1>';
+  if (s.sent) {
+    h += '<p>' + L('Нэвтрэх холбоосыг <b>' + esc(s.email) + '</b> хаяг руу илгээлээ. Имэйлээ нээгээд холбоос дээр дарна уу.', 'We sent a sign-in link to <b>' + esc(s.email) + '</b>. Open your email and click the link.') + '</p>' +
+      '<p class="sub">' + L('Имэйл ирэхгүй бол Spam хавтсаа шалгана уу.', 'If it doesn\'t arrive, check your Spam folder.') + '</p><button type="button" class="btn link" data-act="again" style="justify-content:center">' + L('Өөр имэйл ашиглах', 'Use another email') + '</button>';
+  } else {
+    h += '<p>' + L('Зөвхөн EduMaster-ийн ажилтнуудад. Ажлын имэйлээ оруулахад нэвтрэх холбоос очно.', 'For EduMaster staff only. Enter your work email and we\'ll send you a sign-in link.') + '</p>';
+    if (linkError) { h += '<div class="msg err" role="alert">' + (linkError === 'expired' ? L('Холбоосын хугацаа дууссан байна. Шинээр авна уу.', 'That link has expired. Please get a new one.') : L('Холбоос ажилласангүй. Шинээр авна уу.', 'That link did not work. Please get a new one.')) + '</div>'; }
+    if (s.err) { h += '<div class="msg err" role="alert">' + esc(s.err) + '</div>'; }
+    h += '<div><label class="l" for="login-email">' + L('Имэйл', 'Email') + '</label><input id="login-email" type="email" autocomplete="email" required value="' + esc(s.email) + '" placeholder="name@gmail.com"></div>' +
+      '<button type="submit" class="btn"' + (s.sending ? ' disabled' : '') + '>' + (s.sending ? '<span class="spin" aria-hidden="true"></span> ' : '') + L('Нэвтрэх холбоос авах', 'Send me a sign-in link') + '</button>' +
+      '<p class="sub" style="font-size:12px">' + L('Нэвтрэх эрхийг админ олгоно.', 'Access is given by the admin.') + '</p>';
+  }
+  h += '<div class="lang" role="group" aria-label="Language" style="align-self:center;background:#F1F5FF"><button type="button" data-lang="mn" aria-pressed="' + (lang === 'mn') + '" style="color:#023088">МОН</button><button type="button" data-lang="en" aria-pressed="' + (lang === 'en') + '" style="color:#023088">ENG</button></div></form></div>';
+  return h;
+}
+function noAccessPage() {
+  var email = session ? jwtPayload(session.access_token).email : '';
+  return '<div class="login"><div class="box"><img src="/img/emb/9edb972cf0.svg" alt="EduMaster"><h1>' + L('Эрх олгогдоогүй байна', 'No access yet') + '</h1><p>' +
+    L('<b>' + esc(email) + '</b> хаягт ажилтны самбарт нэвтрэх эрх алга. Админд хандана уу.', '<b>' + esc(email) + '</b> does not have access to the staff dashboard. Please ask the admin.') + '</p><button type="button" class="btn" data-act="signout" style="justify-content:center">' + L('Гарах', 'Sign out') + '</button></div></div>';
+}
+
+/* ===================== Render ===================== */
+function render() {
+  var active = document.activeElement, activeId = active && active.id, selStart = active && active.selectionStart;
+  if (!session) { root.innerHTML = loginPage(); }
+  else if (state.loading) { root.innerHTML = '<div class="login"><span class="spin" aria-label="' + L('Ачаалж байна', 'Loading') + '"></span></div>'; }
+  else if (state.loadErr === 'noaccess') { root.innerHTML = noAccessPage(); }
+  else if (state.loadErr === 'net') { root.innerHTML = '<div class="login"><div class="box"><h1>' + L('Холбогдож чадсангүй', 'Could not connect') + '</h1><p>' + L('Интернэтээ шалгаад дахин оролдоно уу.', 'Check your internet and try again.') + '</p><button type="button" class="btn" data-act="reload" style="justify-content:center">' + L('Дахин оролдох', 'Try again') + '</button></div></div>'; }
+  else {
+    var p = page();
+    root.innerHTML = shell(p === 'requests' ? requestsPage() : p === 'hours' ? hoursPage() : homePage());
+  }
+  if (activeId) { var el = document.getElementById(activeId); if (el && el.focus) { el.focus(); try { if (selStart != null) { el.setSelectionRange(selStart, selStart); } } catch (e) {} } }
+}
+
+/* ===================== Events ===================== */
+function itemByKey(k) { return allItems().filter(function (x) { return x.key === k; })[0]; }
+root.addEventListener('click', function (e) {
+  var b = e.target.closest('button,[data-lang]'); if (!b || b.disabled) { return; }
+  var d = b.dataset;
+  if (d.lang) { setLang(d.lang); return; }
+  if (d.act === 'signout') { signOut(); return; }
+  if (d.act === 'again') { state.login = { email: '', sending: false, sent: false, err: '' }; render(); return; }
+  if (d.act === 'reload') { state.loading = true; render(); loadAll(); return; }
+  if (d.act === 'more') { state.ap.more = !state.ap.more; render(); return; }
+  if (d.apf) { state.ap.filter = d.apf; render(); return; }
+  if (d.take) { takeBooking(d.take); return; }
+  if (d.rqt) { state.rq.type = d.rqt; render(); return; }
+  if (d.rqv) { state.rq.view = d.rqv; state.rq.sel = ''; history.replaceState(null, '', '#requests'); render(); return; }
+  if (d.rqsel) { state.rq.sel = d.rqsel; history.replaceState(null, '', '#requests?id=' + d.rqsel); render(); return; }
+  if (d.takeitem) {
+    var x = itemByKey(d.takeitem); if (!x) { return; }
+    if (x.kind === 'b') { takeBooking(x.row.id); }
+    else { patchRow('website_requests', x.row.id, { owner: state.me.name }, '&owner=is.null').then(function () { flash('ok', L('Энэ хүсэлт танд шилжлээ.', 'This request is yours now.')); }).catch(function () { flash('err', L('Өөр хүн түрүүлж авчихжээ.', 'Someone else took it first.')); loadAll(); }); }
+    return;
+  }
+  if (d.savenote) {
+    var y = itemByKey(d.savenote), v = document.getElementById('rq-note').value;
+    patchRow(y.kind === 'b' ? 'bookings' : 'website_requests', y.row.id, y.kind === 'b' ? { outcome: v } : { staff_note: v }).then(function () { flash('ok', L('Тэмдэглэл хадгалагдлаа.', 'Note saved.')); }).catch(function () { flash('err', L('Хадгалж чадсангүй.', 'Could not save.')); });
+    return;
+  }
+  if (d.savemeet) {
+    var link = document.getElementById('rq-meet').value.trim();
+    if (link && !/^https:\/\/meet\.google\.com\//.test(link)) { flash('err', L('Google Meet линк https://meet.google.com/ гэж эхэлнэ.', 'A Google Meet link starts with https://meet.google.com/')); return; }
+    patchRow('bookings', d.savemeet, { meet_link: link || null }).then(function () { flash('ok', L('Meet линк хадгалагдлаа. Үйлчлүүлэгчид имэйлээр илгээнэ үү.', 'Meet link saved. Remember to email it to the client.')); }).catch(function () { flash('err', L('Хадгалж чадсангүй.', 'Could not save.')); });
+    return;
+  }
+  if (d.file) {
+    var w = window.open('', '_blank');
+    signedFileUrl(d.file).then(function (u) { if (u && w) { w.location = u; } else { if (w) { w.close(); } flash('err', L('Файлыг нээж чадсангүй.', 'Could not open the file.')); } }).catch(function () { if (w) { w.close(); } flash('err', L('Файлыг нээж чадсангүй.', 'Could not open the file.')); });
+    return;
+  }
+  if (d.hrwho) { state.hr.who = d.hrwho; render(); return; }
+  if (d.addwin) {
+    var wd = +d.addwin, a = document.getElementById('ws' + wd).value, z = document.getElementById('we' + wd).value;
+    if (z <= a) { flash('err', L('Дуусах цаг эхлэх цагаас хойш байх ёстой.', 'The end time must be after the start time.')); return; }
+    var clash = state.hours.some(function (x) { return x.staff_name === state.hr.who && x.weekday === wd && x.start_time.slice(0, 5) < z && x.end_time.slice(0, 5) > a; });
+    if (clash) { flash('err', L('Энэ цаг өөр цагтай давхцаж байна.', 'This overlaps another time on that day.')); return; }
+    api('POST', '/rest/v1/consult_hours', { staff_name: state.hr.who, weekday: wd, start_time: a, end_time: z }, 'return=representation').then(function (rows) { state.hours = state.hours.concat(rows || []); flash('ok', L('Цаг нэмэгдлээ.', 'Hours added.')); }).catch(function () { flash('err', L('Хадгалж чадсангүй.', 'Could not save.')); });
+    return;
+  }
+  if (d.delwin) {
+    api('DELETE', '/rest/v1/consult_hours?id=eq.' + d.delwin).then(function () { state.hours = state.hours.filter(function (x) { return x.id !== d.delwin; }); flash('ok', L('Цаг хасагдлаа.', 'Hours removed.')); }).catch(function () { flash('err', L('Хадгалж чадсангүй.', 'Could not save.')); });
+    return;
+  }
+  if (d.addoff) {
+    var day = document.getElementById('off-day').value; if (!day) { flash('err', L('Өдрөө сонгоно уу.', 'Pick a day.')); return; }
+    api('POST', '/rest/v1/days_off', { staff_name: state.hr.who, day: day }, 'return=representation').then(function (rows) { state.daysOff = state.daysOff.concat(rows || []); flash('ok', L('Чөлөө нэмэгдлээ.', 'Day off added.')); }).catch(function (e) { flash('err', e.code === '23505' ? L('Энэ өдөр аль хэдийн чөлөөтэй.', 'That day is already off.') : L('Хадгалж чадсангүй.', 'Could not save.')); });
+    return;
+  }
+  if (d.deloff) {
+    api('DELETE', '/rest/v1/days_off?staff_name=eq.' + encodeURIComponent(state.hr.who) + '&day=eq.' + d.deloff).then(function () { state.daysOff = state.daysOff.filter(function (x) { return !(x.staff_name === state.hr.who && x.day === d.deloff); }); flash('ok', L('Чөлөө хасагдлаа.', 'Day off removed.')); }).catch(function () { flash('err', L('Хадгалж чадсангүй.', 'Could not save.')); });
+    return;
+  }
+});
+root.addEventListener('change', function (e) {
+  var t = e.target, d = t.dataset;
+  if (d.assign) { if (t.value) { assignBooking(d.assign, t.value); } return; }
+  if (d.owner) {
+    var x = itemByKey(d.owner); if (!x) { return; }
+    if (x.kind === 'b') { assignBooking(x.row.id, t.value); }
+    else { patchRow('website_requests', x.row.id, { owner: t.value || null }).then(function () { flash('ok', L('Хадгалагдлаа.', 'Saved.')); }).catch(function () { flash('err', L('Хадгалж чадсангүй.', 'Could not save.')); }); }
+    return;
+  }
+  if (d.status) {
+    var y = itemByKey(d.status); if (!y) { return; }
+    patchRow(y.kind === 'b' ? 'bookings' : 'website_requests', y.row.id, { status: t.value }).then(function () { flash('ok', L('Төлөв хадгалагдлаа.', 'Status saved.')); }).catch(function () { flash('err', L('Хадгалж чадсангүй.', 'Could not save.')); loadAll(); });
+  }
+});
+root.addEventListener('input', function (e) { if (e.target.id === 'rq-q') { state.rq.q = e.target.value; render(); } });
+root.addEventListener('submit', function (e) {
+  if (e.target.id !== 'login-form') { return; }
+  e.preventDefault();
+  var email = document.getElementById('login-email').value.trim();
+  state.login.email = email;
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { state.login.err = L('Имэйлээ зөв оруулна уу.', 'Please enter a valid email.'); render(); return; }
+  state.login.sending = true; state.login.err = ''; render();
+  sendLink(email).then(function () { state.login.sending = false; state.login.sent = true; render(); })
+    .catch(function (err) {
+      state.login.sending = false;
+      state.login.err = err.status === 429 ? L('Хэт олон удаа оролдлоо. Хэдэн минутын дараа дахин оролдоно уу.', 'Too many tries. Please wait a few minutes.')
+        : (err.status === 400 || err.status === 422 || /signups not allowed|not found/i.test(err.message)) ? L('Энэ имэйлд эрх олгогдоогүй байна. Админд хандана уу.', 'This email does not have access. Please ask the admin.')
+        : L('Илгээж чадсангүй. Дахин оролдоно уу.', 'Could not send. Please try again.');
+      render();
+    });
+});
+window.addEventListener('hashchange', function () { render(); window.scrollTo(0, 0); });
+function busyTyping() { var a = document.activeElement; return a && (a.tagName === 'TEXTAREA' || (a.tagName === 'INPUT' && a.type !== 'search') || a.tagName === 'SELECT'); }
+setInterval(function () { if (session && state.me && !document.hidden && !busyTyping()) { loadAll(); } }, 60000);
+window.addEventListener('focus', function () { if (session && state.me && !busyTyping()) { loadAll(); } });
+
+document.documentElement.lang = lang;
+render();
+if (session) { loadAll(); }
+})();
+</script>
+</body>
+</html>

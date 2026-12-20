@@ -37,8 +37,12 @@ Edit `index.html` and the files in `img/`, then run `python3 make_pages.py` (it 
 - The booking box on the Contact page reads free times from `get_slots()` and books with `book_slot()`. The visa-help, study-insurance and travel-insurance forms save to the `website_requests` table; refusal letters go to the private `uploads` storage bucket.
 - The database setup (tables, rules, functions) is kept outside this repo and is run in the Supabase SQL Editor.
 
+## Staff dashboard (edumaster.mn/staff)
+- `staff/index.html` is the whole staff app: one file, no build step. It talks to Supabase directly (REST and Auth) with the same publishable key. The header "Ажилтан" button opens it.
+- Sign-in is by email link (Supabase Auth, no public sign-ups). A person gets in only if their email is in the `staff` table and they were invited under Supabase → Authentication → Users.
+- Working pages: Home (website appointments), Website requests, Consultation hours. Every other menu item is shown as locked ("Удахгүй") until it is built.
+
 ## Known follow-ups (do not start without the owner's go-ahead)
 - `index.html` is large because some images are embedded in it. Splitting them into `img/` files would speed up loading.
-- Hide the "Ажилтан" header link until the staff dashboard exists.
 - Phase 2: staff dashboard at staff.edumaster.mn (Supabase plus Google sign-in) and QPay payments. Not started.
 - Contact emails to settle: admin@ versus info@. Ireland partner details and airport-pickup wording need the owner's check.
